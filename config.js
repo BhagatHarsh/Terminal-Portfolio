@@ -88,6 +88,21 @@ const config = {
             info: ["use experience command to see my work experience"],
         },
         {
+            title: "education",
+            description: "to see my education",
+            info: ["use education command to see my degrees and coursework"],
+        },
+        {
+            title: "certifications",
+            description: "to see my certifications",
+            info: ["use certifications command to see my certifications, newest first"],
+        },
+        {
+            title: "research",
+            description: "to see my research and publications",
+            info: ["use research command to see my paper, poster and thesis"],
+        },
+        {
             title: "history",
             description:
                 "shows the last 10 valid commands performed, use --clear flag to clear the history",
@@ -136,7 +151,7 @@ const config = {
             "That's so good to hear! I'm glad😍😍😍",
         ],
     },
-    about: "Hey! Myself Harsh Bhagat, I am a final year student at Ahmedabad University doing by Bachelor's degree in computer science and engineering. I am passionate about coding and problem solving. I have a good grasp on data structures and algorithms. I have worked on various projects using MERN stack. I am a quick learner and always ready to learn new technologies. I am looking for opportunities where I can learn and grow.",
+    about: "Hey! I'm Harsh Bhagat, an M.S. Cybersecurity student at Georgia Tech in the Cyber-Physical Systems track. I did my undergrad in Computer Science and Engineering at Ahmedabad University, India. I got into programming because I loved building things, and over time I became curious about how those things can break and how to keep them safe. Today I'm most interested in security for systems that interact with the real world: embedded and IoT devices, industrial networks, and the AI tools we build on top of them. I'm Cisco CCNA, CompTIA Security+ and ISC2 CC certified, and I recently presented my research on signed graph benchmarks as a poster at Complex Networks 2026 in Granada, Spain. I'm looking for Summer 2027 internships in cybersecurity, OT/IoT security and network security.",
     social: [
         {
             title: "Github",
@@ -159,44 +174,104 @@ const config = {
     ],
     projects: [
         {
-            "title": "OdinLabs - Coding Platform",
-            "link": "https://github.com/Kushalp47/OdinLabs",
-            "description": "Developed an in-house application using WebRTC for real-time monitoring of 200+ students during lab sessions and DSA contests. Implemented key security features like local network restrictions, single-time sign-in, and full-screen mode, reducing cheating by 95%. Enhanced classroom management and practice environment, leading to 10k submissions and over 4 lakh database operations in 3 months."
+            "title": "OptSigNet - Signed Graph Benchmarks (Complex Networks 2026)",
+            "link": "https://zenodo.org/records/22718066",
+            "description": "Designed GenOptSigNet, an algorithm that generates signed networks with a known optimal number of edge flips for the NP-hard structural balance problem, and released OptSigNet, a benchmark of 10,050 graphs across five network models used to evaluate heuristic algorithms against exact solutions. Presented as a poster in Granada, Spain."
         },
-
+        {
+            "title": "OdinLabs - Proctored Coding Platform",
+            "link": "https://github.com/Kushalp47/OdinLabs",
+            "description": "Co-built while I was a Data Structures TA: a proctored coding platform with WebRTC monitoring, local network isolation, full-screen enforcement and single-session login that cut academic violations by 95%. Supported 120+ simultaneous students, 10K+ submissions and 400K+ database operations."
+        },
+        {
+            "title": "Audio-to-Notes - Lecture Transcription Pipeline",
+            "link": "https://github.com/BhagatHarsh/Audio-to-Notes",
+            "description": "Python/Streamlit app that extracts audio from lecture recordings, splits it into chunks to stay within API rate limits, transcribes it with Whisper large-v2 through the Hugging Face Inference API, and summarizes the transcript with an LLM."
+        },
+        {
+            "title": "next-word-fun - How LLMs Generate Text",
+            "link": "https://huggingface.co/spaces/Bhagu69/next-word-fun",
+            "description": "Interactive Streamlit app, built as a course demo, that shows how GPT models predict the next word of a sentence."
+        },
+        {
+            "title": "EvtxToCSV - Windows Log Converter",
+            "link": "https://github.com/BhagatHarsh/EvtxToCSV-WindowsLogAnalyzer",
+            "description": "Small Python utility that converts Windows event logs (.evtx) into CSV for analysis."
+        },
     ],
     contact: {
         email: "habhagat2003@gmail.com",
     },
     experience: [
         {
-            "title": "Software Developer Intern",
-            "description": "Developed a stone listing website, Stone Stocks, from scratch using Quarkus, Vert.x, HTMX, and PostgreSQL, focusing on reactive programming. Implemented REST APIs and integrated Keycloak for user authentication and authorization. Optimized backend performance with asynchronous programming using Vert.x."
+            "title": "Software Engineering Intern - Biznovare Solutions, GIFT City, India (May 2024 - Jul 2024)",
+            "description": "Worked with the lead software engineer on StoneStocks, a showcase and ordering website for a stone manufacturer in Turkey, where customers browse stones from multiple angles, contact the company and place orders. Experimented with a reactive Java backend in Quarkus and Vert.x with HTMX, REST APIs and PostgreSQL, and added user login and role-based access with Keycloak."
         },
-
+        {
+            "title": "Teaching Assistant, Data Structures - Ahmedabad University (Aug 2024 - Dec 2024)",
+            "description": "Supported programming evaluations and co-built OdinLabs, a proctored coding platform used by 120+ students at once (see 'projects')."
+        },
+    ],
+    education: [
+        {
+            "title": "Georgia Institute of Technology - M.S. Cybersecurity, Cyber-Physical Systems Track (Aug 2026 - Present)",
+            "description": "Coursework: Information Security, Computer Networks, Information Security Policies, Cyber-Physical Systems Security."
+        },
+        {
+            "title": "Ahmedabad University - B.Tech. Computer Science and Engineering, GPA 3.45/4.0 (Aug 2021 - May 2025)",
+            "description": "Coursework: Embedded Systems Design, VLSI, Computer Architecture, Digital Design, Sensors & Instrumentation, Operating Systems, Algorithms, Data Structures."
+        },
+    ],
+    certifications: [
+        { "title": "Cisco Certified Network Associate (CCNA)", "date": "Nov 2026" },
+        { "title": "CompTIA Security+ (SY0-701)", "date": "Nov 2025" },
+        { "title": "ISC2 Certified in Cybersecurity (CC)", "date": "Sep 2025" },
+    ],
+    research: [
+        {
+            "title": "Generating Signed Graph Benchmarks with Known Frustration Index - Complex Networks 2026 (Springer), with Prof. Amit Nanavati",
+            "link": "https://zenodo.org/records/22718066",
+            "description": "Presented as a poster at the 15th International Conference on Complex Networks and Their Applications, Granada, Spain (Dec 2026). Dataset: OptSigNet, 10,050 signed graphs with known optimal flipsets."
+        },
+        {
+            "title": "Undergraduate Thesis - Intervention Strategies for Reducing Toxicity in Social Networks (Aug 2024 - May 2025)",
+            "description": "Modeled cross-platform toxicity and user role transitions with Google's Perspective API on Twitter, Koo and Gab data, and simulated network interventions that reduced toxicity by up to 14.81%."
+        },
     ],
     skills: [
         {
-            title: "Technical skills are: ",
+            title: "Security & Networking:",
             description:
-                "C++, C, MySQL, Linux, ReactJS, NodeJS, MongoDB, JSON, DSA, Google Cloud Platform, ExpressJS, VueJS, Redux, Material UI, Bootstrap, Tailwind",
+                "Cisco CCNA, CompTIA Security+, ISC2 CC; Wireshark, Nmap, Linux",
         },
         {
-            title: "Other Skills are:",
+            title: "Languages:",
             description:
-                "Problem Solving, Team Leadership, Community Management, Team Building",
+                "Python, Java, C, C++, Go, JavaScript/TypeScript, SQL",
+        },
+        {
+            title: "Frameworks & Tools:",
+            description:
+                "Quarkus, Vert.x, React, Node.js, Express, PostgreSQL, MongoDB, Keycloak, Git, AWS, Google Cloud, Hugging Face, Streamlit",
+        },
+        {
+            title: "Other Skills:",
+            description:
+                "Problem Solving, Team Leadership, Community Management, Research",
         },
     ],
     neofetch: {
         name: "Harsh Bhagat",
 
-        title: "MERN Developer",
+        title: "M.S. Cybersecurity @ Georgia Tech",
 
-        skills: "Frontend, Backend, Cloud",
+        skills: "Security, Networking, Backend, Research",
+
+        certs: "CCNA, Security+, ISC2 CC",
 
         shell: "zsh",
 
-        languages: "Javascript, C++, HTML/CSS, SQL",
+        languages: "Python, Java, C/C++, JavaScript",
 
     },
 

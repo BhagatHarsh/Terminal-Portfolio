@@ -36,7 +36,7 @@ import {
 
 const app = document.querySelector("#app");
 let delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const resumeUrl = "https://github.com/BhagatHarsh/BhagatHarsh";
+const resumeUrl = "resume.pdf";
 
 //Defining the functions
 function neofetch() {
@@ -228,6 +228,34 @@ async function getInputValue(history, remove = false, cmd = undefined) {
                 createText(`${item.title}`);
                 createText(`${item.description} `);
             });
+            break;
+        case "education":
+            trueValue(value);
+            await createText("Education:");
+            for (const item of config.education) {
+                await createText(`${item.title}`);
+                await createText(`${item.description} `);
+            }
+            break;
+        case "certifications":
+        case "certs":
+            trueValue(value);
+            await createText("Certifications (newest first):");
+            for (const item of config.certifications) {
+                await createText(`- ${item.title} (${item.date})`);
+            }
+            break;
+        case "research":
+            trueValue(value);
+            await createText("Research & Publications:");
+            for (const item of config.research) {
+                if (item.link) {
+                    await createText(`<a href=${item.link} target="_blank">${item.title}</a>`, false);
+                } else {
+                    await createText(`${item.title}`);
+                }
+                await createText(`${item.description} `);
+            }
             break;
         case "skills":
             trueValue(value);
@@ -465,6 +493,8 @@ async function createCode(code, text, typingOn = true) {
 function downloadFile() {
     let link = document.createElement("a");
     link.href = resumeUrl;
+    link.download = "Harsh_Bhagat_Resume.pdf";
+    document.body.appendChild(link);
     link.click();
     const p = document.createElement("p");
     p.innerHTML = "<span class='blink'>###############<span />";
